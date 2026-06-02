@@ -1,0 +1,204 @@
+
+
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Shetan Minion ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+      cursor: pointer;
+    }.hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: red;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+
+.burst {
+  position: absolute;
+  color: red;
+  font-size: 18px;
+  animation: burst 1s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+@keyframes burst {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2) translateY(-50px); opacity: 0; }
+}
+
+.container {
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+h1 { font-size: 2.5em; }
+
+p {
+  font-size: 1.2em;
+  max-width: 600px;
+  margin: 20px auto;
+  line-height: 1.6;
+}
+
+.typing {
+  border-right: 2px solid #333;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: typing 4s steps(40, end), blink 0.7s infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 1em;
+  border: none;
+  border-radius: 20px;
+  background: #ff6f91;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.photo {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 20px;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.gallery img {
+  width: 250px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.1);
+}
+  </style>
+</head>
+<body>  <div class="hearts" id="hearts"></div>  <div class="container">
+    <h1>🎂 Happy Birthday MINION! 🎉</h1><img src="minion.jpg.jpeg" class="photo">
+
+<p class="typing">Hiiii Chotuuuu....😁😁</p>
+
+<p>
+    ❤️ You are not just my sister, you are my best friend forever!
+        Wishing you a day filled with happiness, laughter, and lots of love.
+        Thank you for being the most caring, supportive, and wonderful sister.
+        May all your dreams come true and may this year bring you endless joy! ❤️
+</p>
+
+<button onclick="showMessage()">🎁 Click For Surprise 🎁</button>
+
+<div id="message" style="display:none; margin-top:20px; font-weight:bold;">
+ 🌸 Happy Birthday Meri Minionnnnn 🐣❤️. May Mahadev Bless You 🕉️. Mere pass bolne ke jyada kuch hai ni bas tujhe thoda special feel karwana chahta tha so ye sab kiya. I just hope tu hamesha khush rahe muskurati rahe. Mein ab jyada logo ke close ni aata bahut saare reasons ki wajah se jisse saba bada reason hai ki mein itne apno ko kho chuka hu ki darta hu ab apno ko khone se tabhi bich bich mai gayab hojata hu. I can't promise to talk to you every day kyuki it is possible mein bich mai firse gayab hojayu but i can promise ki I might not be there in your highs but I will always be there for you and you'll always have me standing next to you in your lows bas tu ek baar boldio "BHAIYA I NEED YOU" ya fir "BHAIYA I'M NOT FEELING GOOD" jo tera man kare bas boldiyo and mein teko apne sath khada milunga. End mai bas itna bolunga Happy Birthday once again mere bache 🫂 bas khush reh hasti reh or life enjoy kar. Love you so much 🧿❤️! 🌸
+</div>
+
+<button onclick="playMusic()">Play Music 🎵</button>
+
+<audio id="bgMusic">
+  <source src="your-music.mp3" type="audio/mp3">
+</audio>
+
+<h2>💫🐣MORI MINION🐣💫</h2>
+<div class="gallery">
+  <img src="minion.jpg.jpeg">
+  <img src="minion1.jpg.jpeg">
+  <img src="minion2.jpg.jpeg">
+  <img src="minion3.jpg.jpeg">
+  <img src="minion4.jpg.jpeg">
+  <img src="minion5.jpg.jpeg">
+  <img src="minion6.jpg.jpeg">
+</div>
+
+  </div>  <script>
+    function showMessage() {
+      document.getElementById('message').style.display = 'block';
+    }
+
+    function playMusic() {
+      document.getElementById('bgMusic').play();
+    }
+
+    // floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+      document.getElementById('hearts').appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 300);
+
+    // click burst effect
+    document.addEventListener('click', function(e) {
+      for (let i = 0; i < 6; i++) {
+        const burst = document.createElement('div');
+        burst.classList.add('burst');
+        burst.innerHTML = '❤️';
+        burst.style.left = e.clientX + 'px';
+        burst.style.top = e.clientY + 'px';
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 1000);
+      }
+    });
+
+    // cursor hearts
+    document.addEventListener('mousemove', function(e) {
+      const heart = document.createElement('div');
+      heart.classList.add('burst');
+      heart.innerHTML = '❤️';
+      heart.style.left = e.clientX + 'px';
+      heart.style.top = e.clientY + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 800);
+    });
+  </script></body>
+</html>
